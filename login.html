@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body class="auth-body page-enter">
+  <main class="auth-shell site-container">
+    <section class="auth-panel">
+      <p class="eyebrow">Welcome Back</p>
+      <h1>Return to your habit operating system.</h1>
+      <p>
+        Review momentum, focus on today, and keep your routines aligned with how you
+        actually work best.
+      </p>
+
+      <div class="auth-panel-list">
+        <div class="auth-panel-item">Focused daily dashboard</div>
+        <div class="auth-panel-item">Mood and behavior insights</div>
+        <div class="auth-panel-item">XP, streaks, and routines</div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-card-head">
+        <h2>Login</h2>
+        <p class="auth-subtitle">Continue building consistent, data-informed habits.</p>
+      </div>
+
+      <form id="loginForm">
+        <label>
+          Email
+          <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+
+        <label>
+          Password
+          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+        </label>
+
+        <button class="btn primary full" type="submit">Login</button>
+      </form>
+
+      <p class="auth-footer">
+        Do not have an account?
+        <a href="register.html">Create one</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      login();
+    });
+  </script>
+</body>
+</html>

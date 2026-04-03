@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Center | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter dashboard-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Start here for today's mood, your next focus session, and the signals that matter most.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Command Center</p>
+          <h1 class="page-title" id="headerGreeting" data-personalized-greeting="true">Welcome back</h1>
+          <p class="page-subtitle" id="headerSubcopy">Your system is learning how consistency, mood, and routines interact.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <a id="openFocusModeBtn" class="btn outline compact" href="focus.html">Focus mode</a>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="home-hero-grid home-hero-grid-refined">
+        <article class="hero-card hero-card-primary hero-message-card">
+          <div class="hero-card-head">
+            <div>
+              <p class="page-kicker">Daily Brief</p>
+              <h2 id="coachHeadline">Your routine is gaining shape.</h2>
+              <p id="coachSubheadline" class="page-subtitle">Complete a few habits and log your mood to unlock personalized guidance.</p>
+            </div>
+            <span class="status-pill">AI Coach</span>
+          </div>
+
+          <div class="hero-note-band">
+            <article class="hero-note-tile">
+              <span class="note-label">Thought for today</span>
+              <strong>Small consistent wins create cleaner momentum than rare perfect days.</strong>
+            </article>
+            <article class="hero-note-tile">
+              <span class="note-label">Best way to use HabitTrack</span>
+              <strong>Check your mood, complete one habit, then move straight into focus mode.</strong>
+            </article>
+          </div>
+
+          <ul class="coach-list" id="coachList"></ul>
+        </article>
+
+        <div class="home-rail">
+          <article class="panel-card mood-panel">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Mood Of The Day</p>
+                <h3>How are you arriving today?</h3>
+                <p>One check-in helps HabitTrack tailor your coaching, insights, and daily rhythm.</p>
+              </div>
+              <a class="btn ghost compact" href="insights.html">Open insights</a>
+            </div>
+
+            <div class="mood-buttons" id="moodButtons"></div>
+            <div class="mood-feedback" id="moodFeedbackBanner">Choose today's mood to reveal stronger focus and wellbeing patterns.</div>
+            <p class="support-copy" id="todayMoodSummary">No mood logged for today yet.</p>
+          </article>
+
+          <article class="hero-card hero-card-secondary progress-showcase-card">
+            <div class="hero-card-head">
+              <div>
+                <p class="page-kicker">Momentum</p>
+                <h3>Level Progress</h3>
+              </div>
+              <span class="level-chip">Lv <strong id="levelValue">1</strong></span>
+            </div>
+
+            <div class="xp-row">
+              <strong id="xpValue">0 XP</strong>
+              <span id="levelProgressText">0 XP to next level</span>
+            </div>
+
+            <div class="progress-bar progress-bar-lg">
+              <div id="levelProgressFill"></div>
+            </div>
+
+            <div class="reward-track" id="rewardMilestones"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-grid stats-grid-home">
+        <article class="stat-card gradient-primary">
+          <p>Active Habits</p>
+          <h3 id="totalHabits">0</h3>
+        </article>
+        <article class="stat-card gradient-success">
+          <p>Completed Today</p>
+          <h3 id="completedToday">0</h3>
+        </article>
+        <article class="stat-card gradient-accent">
+          <p>Success Rate</p>
+          <h3 id="successRate">0%</h3>
+        </article>
+        <article class="stat-card gradient-warm">
+          <p>Longest Streak</p>
+          <h3 id="longestStreak">0 days</h3>
+        </article>
+      </section>
+
+      <section class="workspace-grid workspace-grid-home">
+        <div class="page-main">
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Workspaces</p>
+                <h3>Move into the page built for the job</h3>
+                <p>Each feature now has a dedicated workspace so you can focus on one task without everything fighting for attention.</p>
+              </div>
+            </div>
+
+            <div class="quick-link-grid quick-link-grid-home">
+              <a class="quick-link" href="habits.html">
+                <strong>Habits Workspace</strong>
+                <span>Create, edit, filter, and organize your routines in one clean flow.</span>
+              </a>
+              <a class="quick-link" href="todo.html">
+                <strong>To-Do Planner</strong>
+                <span>Capture one-off tasks and keep your day operational without bloating the habit list.</span>
+              </a>
+              <a class="quick-link" href="reminders.html">
+                <strong>Reminders</strong>
+                <span>Schedule the prompts and follow-ups that should reappear at exactly the right time.</span>
+              </a>
+              <a class="quick-link" href="notifications.html">
+                <strong>Notifications</strong>
+                <span>Review reminders and system updates in one calmer inbox.</span>
+              </a>
+              <a class="quick-link" href="insights.html">
+                <strong>Insights Studio</strong>
+                <span>Understand mood patterns, behavior shifts, and the why behind your best days.</span>
+              </a>
+              <a class="quick-link" href="analytics.html">
+                <strong>Analytics Lab</strong>
+                <span>Read charts, heatmaps, and long-range progress with more clarity.</span>
+              </a>
+              <a class="quick-link" href="profile.html">
+                <strong>Profile And Goals</strong>
+                <span>Set targets, polish your identity, and shape how HabitTrack guides you.</span>
+              </a>
+              <a class="quick-link" href="focus.html">
+                <strong>Focus Mode</strong>
+                <span>Launch a timer and work only on today's most important habits.</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Behavior Summary</p>
+                <h3>Your strongest signals right now</h3>
+                <p>A fast, readable overview of what is working, what is slipping, and where your system wants attention.</p>
+              </div>
+            </div>
+
+            <div class="home-summary-grid">
+              <article class="summary-kpi">
+                <p>Best day performance</p>
+                <strong id="bestDayPerformance">No pattern yet</strong>
+                <span>Your strongest weekday for completions.</span>
+              </article>
+              <article class="summary-kpi">
+                <p>Weakest habit</p>
+                <strong id="worstHabitValue">No weak habit yet</strong>
+                <span>The habit most likely to be skipped right now.</span>
+              </article>
+              <article class="summary-kpi">
+                <p>Completion trend</p>
+                <strong id="completionTrendValue">Flat vs last week</strong>
+                <span>Your week-over-week movement in consistency.</span>
+              </article>
+            </div>
+
+            <article class="dna-card">
+              <div class="dna-card-copy">
+                <p class="eyebrow">Habit DNA Profile</p>
+                <h4 id="habitDNAProfile">Fresh Starter</h4>
+                <p id="habitDNADescription">Your long-term pattern will appear here as consistency and streak data grow.</p>
+              </div>
+            </article>
+
+            <article class="alert-card">
+              <p class="eyebrow">Time Leak Detector</p>
+              <p id="timeLeakAlert">No time leaks detected yet.</p>
+            </article>
+
+            <ul class="insight-list" id="smartInsightList"></ul>
+          </article>
+        </div>
+
+        <div class="page-rail">
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Deep Work</p>
+                <h3>Focus queue</h3>
+                <p>See what is still open today, then move into the distraction-free focus page.</p>
+              </div>
+              <a class="btn ghost compact" id="launchFocusModeInline" href="focus.html">Open focus page</a>
+            </div>
+
+            <div class="focus-preview">
+              <div class="focus-preview-head">
+                <strong id="focusReadyCount">0 habits ready</strong>
+              </div>
+              <ul class="focus-preview-list" id="focusPreviewList"></ul>
+            </div>
+          </article>
+
+          <article class="panel-card achievement-rail-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Wins</p>
+                <h3>Achievement stream</h3>
+                <p>Rewards, level progress, and streak milestones should feel visible and motivating.</p>
+              </div>
+            </div>
+
+            <div class="badge-strip badge-strip-stack" id="badgeStrip"></div>
+            <p class="support-copy">Every completion adds XP, improves your insights, and makes the product feel more personal over time.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>

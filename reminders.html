@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminders | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter reminders-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item active" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Use reminders for timely prompts and follow-up, especially when a task should show up again later.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Reminders</p>
+          <h1 class="page-title">Never lose the follow-through.</h1>
+          <p class="page-subtitle">Schedule one-time or repeating reminders and let HabitTrack surface them in a calmer, more useful way.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <a id="openFocusModeBtn" class="btn outline compact" href="focus.html">Focus mode</a>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace-metrics-grid">
+        <article class="analytics-card">
+          <p>Active</p>
+          <h3 id="reminderActiveCount">0</h3>
+        </article>
+        <article class="analytics-card">
+          <p>Due Soon</p>
+          <h3 id="reminderDueSoonCount">0</h3>
+        </article>
+        <article class="analytics-card">
+          <p>Paused</p>
+          <h3 id="reminderPausedCount">0</h3>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="page-main">
+          <article class="panel-card composer-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Schedule</p>
+                <h3>Create a reminder</h3>
+                <p>Capture anything that needs to resurface at the right time, not in the middle of your task list.</p>
+              </div>
+            </div>
+
+            <form id="reminderForm" class="habit-form">
+              <div class="field-grid">
+                <label>
+                  Reminder Title
+                  <input id="reminderTitle" type="text" maxlength="90" placeholder="Example: Review monthly subscription" required />
+                </label>
+                <label>
+                  When
+                  <input id="reminderDateTime" type="datetime-local" required />
+                </label>
+                <label>
+                  Repeat
+                  <select id="reminderRepeat">
+                    <option value="once" selected>Once</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Note
+                <textarea id="reminderNote" rows="4" maxlength="180" placeholder="Add a short reason or instruction for the reminder."></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Schedule reminder</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <div class="page-rail">
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Best Practice</p>
+                <h3>Keep reminders meaningful</h3>
+              </div>
+            </div>
+            <ul class="insight-list">
+              <li>Use reminders for time-based prompts, not for everything on your mind.</li>
+              <li>Pause a reminder if it is no longer helpful instead of ignoring it forever.</li>
+              <li>Use weekly reminders for review rituals and daily reminders for short operational prompts.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-card habits-feed-card">
+        <div class="panel-header">
+          <div>
+            <p class="page-kicker">Queue</p>
+            <h3>Your reminders</h3>
+            <p>Stay selective so every notification still feels worth reading.</p>
+          </div>
+        </div>
+
+        <ul id="reminderList" class="task-list"></ul>
+        <div id="reminderEmptyState" class="empty-state">No reminders yet. Schedule the next thing you should not forget.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>

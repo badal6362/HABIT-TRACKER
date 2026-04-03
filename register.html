@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body class="auth-body page-enter">
+  <main class="auth-shell site-container">
+    <section class="auth-panel">
+      <p class="eyebrow">Create Account</p>
+      <h1>Set up a cleaner system for consistent habits.</h1>
+      <p>
+        Start with a calm dashboard, layered analytics, and a product experience built
+        around clarity instead of clutter.
+      </p>
+
+      <div class="auth-panel-list">
+        <div class="auth-panel-item">Minimal SaaS-style workspace</div>
+        <div class="auth-panel-item">Local-first data and export</div>
+        <div class="auth-panel-item">Analytics, focus, and rewards</div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-card-head">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Start tracking habits with your personal dashboard.</p>
+      </div>
+
+      <form id="registerForm">
+        <label>
+          Email
+          <input id="regEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+
+        <label>
+          Password
+          <input id="regPassword" type="password" placeholder="Create a password" autocomplete="new-password" required />
+        </label>
+
+        <button class="btn primary full" type="submit">Register</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      register();
+    });
+  </script>
+</body>
+</html>

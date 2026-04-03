@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habits Workspace | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter habits-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item active" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Use this workspace to build routines, shape bundles, and keep your habit feed disciplined.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Habits Workspace</p>
+          <h1 class="page-title">Build a system you will actually repeat.</h1>
+          <p class="page-subtitle">Create habits, refine their details, and keep the day-to-day list manageable instead of overwhelming.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <a id="openFocusModeBtn" class="btn outline compact" href="focus.html">Focus mode</a>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-grid stats-grid-home">
+        <article class="stat-card gradient-primary">
+          <p>Active Habits</p>
+          <h3 id="totalHabits">0</h3>
+        </article>
+        <article class="stat-card gradient-success">
+          <p>Completed Today</p>
+          <h3 id="completedToday">0</h3>
+        </article>
+        <article class="stat-card gradient-accent">
+          <p>Success Rate</p>
+          <h3 id="successRate">0%</h3>
+        </article>
+        <article class="stat-card gradient-warm">
+          <p>Longest Streak</p>
+          <h3 id="longestStreak">0 days</h3>
+        </article>
+      </section>
+
+      <section class="workspace-grid habits-workspace-grid">
+        <div class="page-main">
+          <article class="panel-card composer-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Create</p>
+                <h3>Habit Architect</h3>
+                <p>Set the category, timing, and difficulty so your habits feel structured from day one.</p>
+              </div>
+            </div>
+
+            <form id="habitForm" class="habit-form">
+              <input id="habitId" type="hidden" />
+
+              <div class="field-grid field-grid-primary">
+                <label>
+                  Habit Name
+                  <input id="habitInput" type="text" maxlength="80" placeholder="Example: 20-minute walk" required />
+                </label>
+                <label>
+                  Category
+                  <select id="categorySelect">
+                    <option value="Health">Health</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Work">Work</option>
+                    <option value="Mindset">Mindset</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                  </select>
+                </label>
+                <label>
+                  Color Label
+                  <select id="colorSelect">
+                    <option value="blue">Ocean</option>
+                    <option value="green">Mint</option>
+                    <option value="orange">Flare</option>
+                    <option value="pink">Pulse</option>
+                    <option value="teal">Wave</option>
+                    <option value="violet">Nova</option>
+                  </select>
+                </label>
+                <label>
+                  Best Time
+                  <select id="timeSelect">
+                    <option value="morning">Morning</option>
+                    <option value="afternoon">Afternoon</option>
+                    <option value="evening">Evening</option>
+                    <option value="anytime" selected>Anytime</option>
+                  </select>
+                </label>
+                <label>
+                  Difficulty
+                  <select id="difficultySelect">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </label>
+                <label>
+                  Tags
+                  <input id="tagsInput" type="text" maxlength="120" placeholder="hydration, wellness, morning" />
+                </label>
+              </div>
+
+              <label>
+                Notes
+                <textarea id="notesInput" rows="4" maxlength="180" placeholder="Add context, cue, or why this habit matters."></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button id="addBtn" class="btn primary" type="submit">Add Habit</button>
+                <button id="cancelEditBtn" class="btn ghost" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <div class="page-rail">
+          <article class="panel-card toolbar-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Refine</p>
+                <h3>Search and filter</h3>
+                <p>Find exactly the habits you want to work with today.</p>
+              </div>
+            </div>
+
+            <div class="toolbar-grid">
+              <input id="habitSearch" type="search" placeholder="Search habits or tags" />
+              <select id="habitFilter">
+                <option value="all" selected>All Categories</option>
+                <option value="Health">Health</option>
+                <option value="Learning">Learning</option>
+                <option value="Work">Work</option>
+                <option value="Mindset">Mindset</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+              <select id="statusFilter">
+                <option value="all" selected>All Statuses</option>
+                <option value="pending">Pending Today</option>
+                <option value="complete">Completed Today</option>
+              </select>
+              <button id="exportBtn" class="btn outline" type="button">Export JSON</button>
+              <button id="importBtn" class="btn outline" type="button">Import JSON</button>
+            </div>
+          </article>
+
+          <article class="panel-card routines-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Bundle</p>
+                <h3>Habit Bundles</h3>
+                <p>Combine habits into routines so common sequences stay easy to repeat.</p>
+              </div>
+            </div>
+
+            <div class="bundle-builder">
+              <div class="field-grid">
+                <label>
+                  Routine Name
+                  <input id="bundleNameInput" type="text" maxlength="60" placeholder="Example: Morning Reset" />
+                </label>
+                <label>
+                  Routine Color
+                  <select id="bundleColorSelect">
+                    <option value="blue">Ocean</option>
+                    <option value="green">Mint</option>
+                    <option value="orange">Flare</option>
+                    <option value="pink">Pulse</option>
+                    <option value="teal">Wave</option>
+                    <option value="violet">Nova</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="bundle-habit-options" id="bundleHabitOptions"></div>
+
+              <div class="form-actions">
+                <button id="createBundleBtn" class="btn primary" type="button">Create routine</button>
+              </div>
+            </div>
+
+            <div class="bundle-list" id="bundleList"></div>
+            <div id="bundleEmptyState" class="empty-state compact">No routines yet. Group habits into repeatable rituals.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-card habits-feed-card">
+        <div class="panel-header">
+          <div>
+            <p class="page-kicker">Manage</p>
+            <h3>Habit Feed</h3>
+            <p>Reorder, complete, edit, and keep the active list clean enough to stay trustworthy.</p>
+          </div>
+        </div>
+
+        <ul id="habitList" class="habit-grid"></ul>
+        <div id="emptyState" class="empty-state">No habits yet. Add your first habit to begin.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-head">
+        <h3 id="deleteModalTitle">Delete Habit</h3>
+        <button type="button" class="icon-btn" data-close-modal="deleteModal" aria-label="Close delete modal">&times;</button>
+      </div>
+      <p id="deleteModalText">Delete this habit?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" class="btn danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <input id="importFileInput" type="file" accept="application/json" hidden />
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter profile-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item active" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Keep identity, goals, and preferences in one clean settings page instead of burying them in a modal.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Profile</p>
+          <h1 class="page-title">Profile and preferences</h1>
+          <p class="page-subtitle">Shape how HabitTrack represents you, what goals you are aiming for, and how the product should support your working style.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <a id="openFocusModeBtn" class="btn outline compact" href="focus.html">Focus mode</a>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <form id="profileForm" class="profile-form profile-page-form">
+        <section class="profile-workspace">
+          <aside class="panel-card profile-summary-card">
+            <div class="profile-hero">
+              <span class="profile-hero-avatar" id="profileHeroInitial">U</span>
+              <div class="profile-identity">
+                <p class="eyebrow">Account</p>
+                <h3 id="profileHeroName">Habit User</h3>
+                <p id="profileHeroEmail">user@example.com</p>
+              </div>
+            </div>
+
+            <p class="profile-bio-preview" id="profileBioPreview">Add a short note about how you work best.</p>
+
+            <div class="profile-glance-grid">
+              <article>
+                <p>Current streak</p>
+                <h4 id="profileCurrentStreak">0 days</h4>
+              </article>
+              <article>
+                <p>Achievements</p>
+                <h4 id="profileAchievementCount">0</h4>
+              </article>
+              <article>
+                <p>Weekly focus</p>
+                <h4 id="profileFocusMinutes">0 min</h4>
+              </article>
+            </div>
+
+            <div class="profile-goal-card">
+              <div class="profile-goal-head">
+                <strong>Daily habit target</strong>
+                <span id="profileHabitGoalLabel">0 / 3 habits today</span>
+              </div>
+              <div class="progress-bar">
+                <div id="profileHabitGoalFill"></div>
+              </div>
+            </div>
+
+            <div class="profile-goal-card">
+              <div class="profile-goal-head">
+                <strong>Weekly focus goal</strong>
+                <span id="profileFocusGoalLabel">0 / 120 min this week</span>
+              </div>
+              <div class="progress-bar">
+                <div id="profileFocusGoalFill"></div>
+              </div>
+            </div>
+
+            <div class="profile-summary-row">
+              <span class="summary-chip">
+                <span class="summary-chip-label">Preferred mode</span>
+                <strong id="profilePreferredModeLabel">Balanced</strong>
+              </span>
+              <button type="button" class="btn outline compact" id="profileThemeToggle" aria-pressed="false">Dark mode</button>
+            </div>
+
+            <div class="settings-section settings-section-compact">
+              <div class="section-copy">
+                <strong>Achievements</strong>
+                <span>Your unlocked milestones stay visible here.</span>
+              </div>
+              <div class="badge-list" id="profileBadges"></div>
+            </div>
+          </aside>
+
+          <section class="panel-card profile-settings-card">
+            <div class="settings-section">
+              <div class="section-copy">
+                <p class="page-kicker">Identity</p>
+                <h3>Your account details</h3>
+                <p>Keep the basics polished so the experience feels personal and trustworthy.</p>
+              </div>
+
+              <div class="profile-field-grid">
+                <label>
+                  Username
+                  <input id="profileName" type="text" maxlength="32" required />
+                </label>
+                <label>
+                  Email
+                  <input id="profileEmail" type="email" readonly />
+                </label>
+              </div>
+
+              <label>
+                Bio
+                <textarea id="profileBio" rows="5" maxlength="180" placeholder="Example: I do my best work with short morning wins and one focused deep-work block."></textarea>
+              </label>
+            </div>
+
+            <div class="settings-section">
+              <div class="section-copy">
+                <p class="page-kicker">Preferences</p>
+                <h3>How HabitTrack should support you</h3>
+                <p>Fine-tune the visual identity and operating mode that best fits the way you work.</p>
+              </div>
+
+              <div class="profile-field-grid profile-field-grid-compact">
+                <label>
+                  Avatar Color
+                  <div class="avatar-color-row">
+                    <select id="avatarColor" required>
+                      <option value="#2563eb">Blue</option>
+                      <option value="#0ea5a4">Teal</option>
+                      <option value="#16a34a">Green</option>
+                      <option value="#ea580c">Orange</option>
+                      <option value="#db2777">Pink</option>
+                      <option value="#7c3aed">Violet</option>
+                    </select>
+                    <span class="avatar-preview" id="avatarColorPreview"></span>
+                  </div>
+                </label>
+
+                <label>
+                  Preferred Mode
+                  <select id="profilePreferredMode">
+                    <option value="Balanced">Balanced</option>
+                    <option value="Deep Work">Deep Work</option>
+                    <option value="Light Sprint">Light Sprint</option>
+                    <option value="Recovery">Recovery</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="section-copy">
+                <p class="page-kicker">Targets</p>
+                <h3>Set your operating goals</h3>
+                <p>Give the product a clear definition of a good day and a strong week.</p>
+              </div>
+
+              <div class="profile-field-grid profile-field-grid-compact">
+                <label>
+                  Daily Habit Target
+                  <input id="profileDailyTarget" type="number" min="1" max="12" step="1" />
+                </label>
+                <label>
+                  Weekly Focus Goal (min)
+                  <input id="profileWeeklyFocusGoal" type="number" min="15" max="1440" step="15" />
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="section-copy">
+                <p class="page-kicker">Snapshot</p>
+                <h3>Performance overview</h3>
+                <p>A compact readout of the numbers most relevant to your account and progress.</p>
+              </div>
+
+              <div class="profile-stats-grid">
+                <article>
+                  <p>Member Since</p>
+                  <h4 id="profileJoined">-</h4>
+                </article>
+                <article>
+                  <p>Total Habits</p>
+                  <h4 id="profileTotalHabits">0</h4>
+                </article>
+                <article>
+                  <p>Total Completed</p>
+                  <h4 id="profileTotalCompleted">0</h4>
+                </article>
+                <article>
+                  <p>Best Streak</p>
+                  <h4 id="profileLongestStreak">0</h4>
+                </article>
+                <article>
+                  <p>Success Rate</p>
+                  <h4 id="profileProductivity">0%</h4>
+                </article>
+                <article>
+                  <p>Level</p>
+                  <h4 id="profileLevel">1</h4>
+                </article>
+                <article class="profile-stat-wide">
+                  <p>Total XP</p>
+                  <h4 id="profileXp">0 XP</h4>
+                </article>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <div class="modal-actions profile-page-actions">
+          <a class="btn ghost" href="dashboard.html">Back to command center</a>
+          <button type="submit" class="btn primary">Save changes</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>

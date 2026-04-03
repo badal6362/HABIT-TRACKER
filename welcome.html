@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitTrack | Behavior Intelligence System</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body class="welcome-body page-enter">
+  <div class="site-shell">
+    <header class="welcome-nav site-container">
+      <div class="brand-lockup">
+        <p class="eyebrow">Behavior Intelligence</p>
+        <h1 class="logo">HabitTrack</h1>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn ghost">Login</a>
+        <a href="register.html" class="btn primary">Get Started</a>
+      </div>
+    </header>
+
+    <main class="site-container site-main">
+      <section class="hero hero-welcome">
+        <div class="hero-text hero-copy">
+          <p class="eyebrow">Personal Behavior OS</p>
+          <h2>Track habits with the clarity and polish of a modern SaaS product.</h2>
+          <p>
+            HabitTrack helps you connect routines, mood, streaks, focus sessions, and
+            progress analytics in one calm local-first workspace.
+          </p>
+
+          <div class="hero-actions">
+            <a href="register.html" class="btn primary large">Create Free Account</a>
+            <a href="login.html" class="btn secondary large">Login</a>
+          </div>
+
+          <div class="hero-proof">
+            <span class="metric-chip">Mood correlation</span>
+            <span class="metric-chip">Focus mode</span>
+            <span class="metric-chip">XP and rewards</span>
+          </div>
+        </div>
+
+        <aside class="hero-card hero-preview">
+          <div class="hero-preview-head">
+            <div>
+              <p class="caption-label">Today</p>
+              <h3>Operational Snapshot</h3>
+            </div>
+            <span class="badge badge-soft">Live System</span>
+          </div>
+
+          <div class="preview-stack">
+            <article class="preview-item">
+              <span class="preview-label">Coach</span>
+              <strong>Morning habits are your highest-conversion window.</strong>
+            </article>
+            <article class="preview-item">
+              <span class="preview-label">Mood</span>
+              <strong>Exercise days trend 0.8 points higher on average.</strong>
+            </article>
+            <article class="preview-item">
+              <span class="preview-label">Momentum</span>
+              <strong>9-day consistency run with 84% success this week.</strong>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="features feature-grid">
+        <article class="feature card">
+          <div class="feature-icon">MI</div>
+          <h4>Mood Intelligence</h4>
+          <p>See which habits actually improve your day-to-day emotional baseline.</p>
+        </article>
+
+        <article class="feature card">
+          <div class="feature-icon">AI</div>
+          <h4>Coach Guidance</h4>
+          <p>Get pattern-based suggestions built from consistency, timing, and friction.</p>
+        </article>
+
+        <article class="feature card">
+          <div class="feature-icon">XP</div>
+          <h4>Game Layer</h4>
+          <p>Build momentum through XP, levels, rewards, and achievement milestones.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/ui.js?v=20260403f"></script>
+</body>
+</html>

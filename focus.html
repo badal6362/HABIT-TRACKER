@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Mode | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter focus-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item active" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Focus mode is intentionally minimal: timer, today's queue, and a clean space for deep work.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Focus Mode</p>
+          <h1 class="page-title">Work on today's essentials only.</h1>
+          <p class="page-subtitle">Start a session, keep your list small, and stay with the habits that matter for today.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <button id="closeFocusModeBtn" class="btn outline compact" type="button">Back to dashboard</button>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="focus-mode focus-page-mode focus-mode-inline" id="focusMode" aria-hidden="false">
+        <div class="focus-shell focus-shell-page">
+          <section class="focus-workspace-grid">
+            <article class="panel-card focus-stage-card">
+              <div class="panel-header">
+                <div>
+                  <p class="page-kicker">Session</p>
+                  <h3>Timer and ritual</h3>
+                  <p>Choose your session length, start the clock, and stay inside one clean block of work.</p>
+                </div>
+              </div>
+
+              <div class="focus-timer">
+                <label for="focusTimerPreset">Session Length</label>
+                <select id="focusTimerPreset">
+                  <option value="15">15 min sprint</option>
+                  <option value="25" selected>25 min deep focus</option>
+                  <option value="45">45 min immersion</option>
+                  <option value="60">60 min flow</option>
+                </select>
+
+                <div class="focus-timer-display" id="focusTimerDisplay">25:00</div>
+
+                <div class="focus-timer-actions">
+                  <button id="focusTimerStartBtn" class="btn primary" type="button">Start</button>
+                  <button id="focusTimerPauseBtn" class="btn ghost" type="button">Pause</button>
+                  <button id="focusTimerResetBtn" class="btn outline" type="button">Reset</button>
+                </div>
+              </div>
+
+              <div class="focus-ritual-list">
+                <article>
+                  <span class="note-label">Before you begin</span>
+                  <strong>Close the tabs and tools that are not needed for the next 25 minutes.</strong>
+                </article>
+                <article>
+                  <span class="note-label">During the session</span>
+                  <strong>Complete one clear action instead of multitasking across the whole app.</strong>
+                </article>
+                <article>
+                  <span class="note-label">After the timer</span>
+                  <strong>Mark the win, check your mood, then decide whether you need one more block.</strong>
+                </article>
+              </div>
+            </article>
+
+            <article class="panel-card focus-queue-card">
+              <div class="panel-header">
+                <div>
+                  <p class="page-kicker">Today's Queue</p>
+                  <h3>Habits ready for focus</h3>
+                  <p>Only the habits that still matter today should appear here.</p>
+                </div>
+                <span class="status-pill" id="focusReadyCount">0 habits ready</span>
+              </div>
+
+              <div class="focus-habits">
+                <ul id="focusHabitList" class="focus-habit-list"></ul>
+                <div id="focusEmptyState" class="empty-state compact">You have completed every habit for today.</div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>

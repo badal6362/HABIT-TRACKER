@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Planner | HabitTrack</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260403f" />
+  <script>
+    (function () {
+      var themeVersion = "2026-04-light-reset";
+      var savedTheme = localStorage.getItem("habittrack:theme");
+      var savedThemeVersion = localStorage.getItem("habittrack:themeVersion");
+      if (savedThemeVersion !== themeVersion) {
+        savedTheme = "light";
+        localStorage.setItem("habittrack:theme", savedTheme);
+        localStorage.setItem("habittrack:themeVersion", themeVersion);
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</head>
+<body class="app-body page-enter todo-page">
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="logo-kicker">Behavior OS</p>
+          <h1 class="logo">HabitTrack</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="dashboard.html" data-short-label="OV">Command Center</a>
+        <a class="nav-item" href="habits.html" data-short-label="HB">Habits</a>
+        <a class="nav-item active" href="todo.html" data-short-label="TD">To-Do</a>
+        <a class="nav-item" href="reminders.html" data-short-label="RM">Reminders</a>
+        <a class="nav-item" href="notifications.html" data-short-label="NT">Notifications</a>
+        <a class="nav-item" href="insights.html" data-short-label="IN">Insights</a>
+        <a class="nav-item" href="analytics.html" data-short-label="AN">Analytics</a>
+        <a class="nav-item" href="profile.html" data-short-label="PR">Profile</a>
+        <a class="nav-item" href="focus.html" data-short-label="FO">Focus Mode</a>
+        <button class="nav-item" type="button" id="logoutNavBtn" data-short-label="LO">Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Use To-Do Planner for the loose tasks that support your habits but do not belong in recurring routines.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header workspace-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">To-Do Planner</p>
+          <h1 class="page-title">Plan the day before the day drifts you.</h1>
+          <p class="page-subtitle">Capture one-off tasks, keep priorities visible, and separate flexible work from recurring habits.</p>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="btn ghost compact" type="button" aria-pressed="false">Dark mode</button>
+          <a id="openFocusModeBtn" class="btn outline compact" href="focus.html">Focus mode</a>
+
+          <div class="profile-menu">
+            <button class="avatar-btn" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+              <span id="avatarInitial">U</span>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" hidden>
+              <div class="dropdown-profile-head">
+                <div>
+                  <p class="dropdown-label">Signed in as</p>
+                  <strong id="profileMenuName">Habit User</strong>
+                  <span id="profileMenuEmail">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-actions">
+                <a id="openProfileBtn" href="profile.html">Profile settings</a>
+                <button type="button" id="logoutBtn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace-metrics-grid">
+        <article class="analytics-card">
+          <p>Open Tasks</p>
+          <h3 id="todoOpenCount">0</h3>
+        </article>
+        <article class="analytics-card">
+          <p>Completed</p>
+          <h3 id="todoDoneCount">0</h3>
+        </article>
+        <article class="analytics-card">
+          <p>Due Today</p>
+          <h3 id="todoTodayCount">0</h3>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="page-main">
+          <article class="panel-card composer-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Capture</p>
+                <h3>Add a task</h3>
+                <p>Track the smaller actions around your routines without cluttering the habit system.</p>
+              </div>
+            </div>
+
+            <form id="todoForm" class="habit-form">
+              <div class="field-grid">
+                <label>
+                  Task Title
+                  <input id="todoTitle" type="text" maxlength="90" placeholder="Example: Send gym payment receipt" required />
+                </label>
+                <label>
+                  Due Date
+                  <input id="todoDueDate" type="date" />
+                </label>
+                <label>
+                  Priority
+                  <select id="todoPriority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <label>
+                  Category
+                  <select id="todoCategory">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Health">Health</option>
+                    <option value="Learning">Learning</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Notes
+                <textarea id="todoNotes" rows="4" maxlength="180" placeholder="Add context, next step, or what good looks like."></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Add task</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <div class="page-rail">
+          <article class="panel-card toolbar-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">Filter</p>
+                <h3>Refine the list</h3>
+                <p>Focus on what is open now, what is already done, or what carries the most weight.</p>
+              </div>
+            </div>
+
+            <div class="toolbar-grid">
+              <select id="todoStatusFilter">
+                <option value="all" selected>All Tasks</option>
+                <option value="open">Open Only</option>
+                <option value="done">Completed Only</option>
+              </select>
+              <select id="todoPriorityFilter">
+                <option value="all" selected>All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <p class="page-kicker">How To Use</p>
+                <h3>Keep this page focused</h3>
+              </div>
+            </div>
+            <ul class="insight-list">
+              <li>Use Habits for repeatable behavior and use To-Do Planner for one-off tasks.</li>
+              <li>Keep no more than three high-priority tasks open at the same time.</li>
+              <li>If a task repeats every day, move it into the Habits workspace instead.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-card habits-feed-card">
+        <div class="panel-header">
+          <div>
+            <p class="page-kicker">Execution</p>
+            <h3>Your task list</h3>
+            <p>Keep the list lean enough that it still feels actionable.</p>
+          </div>
+        </div>
+
+        <ul id="todoList" class="task-list"></ul>
+        <div id="todoEmptyState" class="empty-state">No tasks yet. Add the first next step for today.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/auth.js?v=20260403f"></script>
+  <script src="assets/js/ui.js?v=20260403f"></script>
+  <script src="assets/js/profile.js?v=20260403f"></script>
+  <script src="assets/js/habits.js?v=20260403f"></script>
+  <script src="assets/js/analytics.js?v=20260403f"></script>
+  <script src="assets/js/productivity.js?v=20260403f"></script>
+  <script src="assets/js/app.js?v=20260403f"></script>
+</body>
+</html>
